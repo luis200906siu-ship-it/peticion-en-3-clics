@@ -16,6 +16,8 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.static(path.join(__dirname, "views")));
 app.use("/api/causas", causasRoutes);
 app.use("/api/apoyos", apoyosRoutes);
+app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "views")));
 
 app.get("/", (req, res) => {
   res.send("Petición en 3 Clics funcionando");
