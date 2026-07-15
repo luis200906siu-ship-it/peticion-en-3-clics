@@ -4,3 +4,8 @@ node_modules/
 database.sqlite
 tmp/
 .DS_Store
+.env
+*.env
+node_modules/
+database.sqlite
+tmp/

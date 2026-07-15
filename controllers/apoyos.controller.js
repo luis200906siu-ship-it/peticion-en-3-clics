@@ -1,4 +1,6 @@
+const { notificarNuevoApoyo } = require("../services/notificacion.service");
 const db = require("../config/db");
+
 
 exports.listarApoyosPorCausa = (req, res) => {
   const { causaId } = req.params;
@@ -46,12 +48,27 @@ exports.crearApoyo = (req, res) => {
         });
       }
 
-      res.status(201).json({
-        ok: true,
-        mensaje: "Apoyo registrado correctamente",
-        id: this.lastID
-      });
+      const apoyoId = this.lastID;
+
+      notificarNuevoApoyo({ causaId: causa_id })
+        .then((resultadoNotificacion) => {
+          return res.status(201).json({
+            ok: true,
+            mensaje: "Apoyo registrado correctamente",
+            id: apoyoId,
+            notificacion: resultadoNotificacion
+          });
+        })
+        .catch(() => {
+          return res.status(201).json({
+            ok: true,
+            mensaje: "Apoyo registrado correctamente. No se pudo notificar a n8n.",
+            id: apoyoId,
+            notificacion: {
+              ok: false
+            }
+          });
+        });
     }
   );
 };
-Paso 14: Crear rutas
