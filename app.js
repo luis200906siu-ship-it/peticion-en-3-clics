@@ -9,6 +9,7 @@ require("./config/db");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const pdfRoutes = require("./routes/pdf.routes");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -16,6 +17,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.static(path.join(__dirname, "views")));
 app.use("/api/causas", causasRoutes);
 app.use("/api/apoyos", apoyosRoutes);
+app.use("/api/pdf", pdfRoutes);
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.static(path.join(__dirname, "views")));
 

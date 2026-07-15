@@ -73,6 +73,13 @@ async function pintarCausas(causas) {
           <p>${causa.descripcion}</p>
           <p><strong>Fecha:</strong> ${causa.fecha_creacion}</p>
           <p class="contador" id="contador-${causa.id}">Cargando apoyos...</p>
+          <p>
+  <button type="button" onclick="descargarPdf(${causa.id})">
+    Descargar PDF
+  </button>
+</p>
+
+ 
 
           <section class="privacidad">
             Para apoyar esta causa usa un nombre de práctica. No escribas cédula,
@@ -196,3 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("formCausa").addEventListener("submit", crearCausa);
   cargarCausas();
 });
+
+function descargarPdf(causaId) {
+  window.open(`/api/pdf/${causaId}`, "_blank");
+}
